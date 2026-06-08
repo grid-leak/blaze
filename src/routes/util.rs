@@ -19,8 +19,7 @@ use crate::{
 
 static PAMPLONA_ENDPOINTS: LazyLock<TdfMap<String, String>> = LazyLock::new(|| {
     let gateway_api = std::env::var("GATEWAY_API_URL").expect("GATEWAY_API_URL must be set");
-    let gateway_upload =
-        std::env::var("GATEWAY_UPLOAD_URL").expect("GATEWAY_UPLOAD_URL must be set");
+    let gateway_upload = format!("{gateway_api}/upload");
     let engagement_api =
         std::env::var("ENGAGEMENT_API_URL").expect("ENGAGEMENT_API_URL must be set");
     let gateway_client_id =
