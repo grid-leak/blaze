@@ -1,6 +1,9 @@
 use chrono::{DateTime, Utc};
 use serde::Deserialize;
+use std::sync::LazyLock;
 use thiserror::Error;
+
+static CLIENT: LazyLock<reqwest::Client> = LazyLock::new(reqwest::Client::new);
 
 #[derive(Debug, Error)]
 pub enum OAuthError {
@@ -39,9 +42,7 @@ pub struct OAuth2MeResponse {
 }
 
 pub async fn fetch_discord_user(access_token: &str) -> Result<DiscordUser, OAuthError> {
-    let client = reqwest::Client::new();
-
-    let response = client
+    let response = CLIENT
         .get("https://discord.com/api/oauth2/@me")
         .bearer_auth(access_token)
         .send()

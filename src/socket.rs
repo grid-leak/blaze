@@ -1,9 +1,8 @@
 use crate::packet::{Packet, PacketCodec};
 use futures::{SinkExt, StreamExt};
-use std::sync::Arc;
 use tokio::{
     io::{AsyncRead, AsyncWrite},
-    sync::{Mutex, mpsc},
+    sync::mpsc,
     task::JoinHandle,
 };
 use tokio_util::codec::Framed;
@@ -12,22 +11,16 @@ pub type BlazeRx = mpsc::UnboundedReceiver<Packet>;
 
 #[derive(Clone)]
 pub struct BlazeTx {
-    tx: Arc<Mutex<mpsc::UnboundedSender<Packet>>>,
+    tx: mpsc::UnboundedSender<Packet>,
 }
 
 impl BlazeTx {
     fn new(tx: mpsc::UnboundedSender<Packet>) -> Self {
-        Self {
-            tx: Arc::new(Mutex::new(tx)),
-        }
+        Self { tx }
     }
 
     pub fn notify(&self, packet: Packet) {
-        let tx = self.tx.clone();
-        tokio::spawn(async move {
-            let guard = tx.lock().await;
-            let _ = guard.send(packet);
-        });
+        let _ = self.tx.send(packet);
     }
 }
 
