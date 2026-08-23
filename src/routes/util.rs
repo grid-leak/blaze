@@ -102,15 +102,18 @@ pub async fn post_auth(session: &SessionLink, packet: &Packet) -> Packet {
         }
     };
 
-    let notification =
-        Packet::notification(30722, 5, UpdateExtendedDataAttribute { user: user.clone() });
-    session.tx.notify(notification);
+    session.tx.notify(Packet::notification(
+        30722,
+        5,
+        UpdateExtendedDataAttribute { user: user.clone() },
+    ));
 
-    let notification =
-        Packet::notification(30722, 2, UserSessionExtendedData { user: user.clone() });
-    session.tx.notify(notification);
+    session.tx.notify(Packet::reply(
+        packet,
+        PostAuthResponse { user: user.clone() },
+    ));
 
-    Packet::reply(packet, PostAuthResponse { user })
+    Packet::notification(30722, 2, UserSessionExtendedData { user })
 }
 
 pub async fn set_client_state(_: &SessionLink, packet: &Packet) -> Packet {

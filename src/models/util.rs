@@ -79,8 +79,8 @@ impl TdfSerialize for PreAuthResponse {
             ],
         );
         w.tag_str(b"CLID", "MirrorsEdgeCatalyst-SERVER-PC");
-        w.group(b"CONF", |w| {
-            w.tag_map_tuples(
+        w.group(b"CONF", |conf| {
+            conf.tag_map_tuples(
                 b"CONF",
                 &[
                     ("associationListSkipInitialSet", "1"),
@@ -110,8 +110,8 @@ impl TdfSerialize for PreAuthResponse {
         w.tag_str(b"NASP", "cem_ea_id");
         w.tag_str(b"PILD", "");
         w.tag_str(b"PLAT", "pc");
-        w.group(b"QOSS", |w| {
-            w.tag_ref(
+        w.group(b"QOSS", |qoss| {
+            qoss.tag_ref(
                 b"BWPS",
                 &Bwps {
                     psa: "",
@@ -119,12 +119,12 @@ impl TdfSerialize for PreAuthResponse {
                     sna: "",
                 },
             );
-            w.tag_u8(b"LNP ", 10);
+            qoss.tag_u8(b"LNP ", 10);
 
-            w.tag_map_tuples(b"LTPS", &PING_SITE_ATLAS);
+            qoss.tag_map_tuples(b"LTPS", &PING_SITE_ATLAS);
 
-            w.tag_u32(b"SVID", 1161889797);
-            w.tag_u64(b"TIME", 5_000_000);
+            qoss.tag_u32(b"SVID", 1161889797);
+            qoss.tag_u64(b"TIME", 5_000_000);
         });
         w.tag_str(b"RSRC", "308903");
         w.tag_str(b"SVER", "Blaze 15.1.1.0.5 (CL# 1893137)");
@@ -164,34 +164,34 @@ pub struct PostAuthResponse {
 
 impl TdfSerialize for PostAuthResponse {
     fn serialize<S: TdfSerializer>(&self, w: &mut S) {
-        w.group(b"TELE", |w| {
-            w.tag_str(b"ADRS", "https://river.data.ea.com");
-            w.tag_zero(b"ANON");
-            w.tag_str(b"DISA", "");
-            w.tag_zero(b"EDCT");
-            w.tag_str(b"FILT", "-UION/****");
-            w.tag_u32(b"LOC", 1701729619);
-            w.tag_zero(b"MINR");
-            w.tag_str(b"NOOK", "US,CA,MX");
-            w.tag_u16(b"PORT", 80);
-            w.tag_u16(b"SDLY", 15000);
-            w.tag_str(b"SESS", "p56Xl1+oOxD");
-            w.tag_str(b"SKEY", "^�×�������Џ���������������×�������������̙Ʀٰ�ʑ��ؗ��ɓ��ܹ�ȝ��������Ǯ������������͜������۪Ӕ��");
-            w.tag_u16(b"SPCT", 75);
-            w.tag_str(b"STIM", "Default");
-            w.tag_str(b"SVNM", "telemetry-3-common");
+        w.group(b"TELE", |tele| {
+            tele.tag_str(b"ADRS", "https://river.data.ea.com");
+            tele.tag_zero(b"ANON");
+            tele.tag_str(b"DISA", "");
+            tele.tag_zero(b"EDCT");
+            tele.tag_str(b"FILT", "-UION/****");
+            tele.tag_u32(b"LOC", 1701729619);
+            tele.tag_zero(b"MINR");
+            tele.tag_str(b"NOOK", "US,CA,MX");
+            tele.tag_u16(b"PORT", 80);
+            tele.tag_u16(b"SDLY", 15000);
+            tele.tag_str(b"SESS", "p56Xl1+oOxD");
+            tele.tag_str(b"SKEY", "^�×�������Џ���������������×�������������̙Ʀٰ�ʑ��ؗ��ɓ��ܹ�ȝ��������Ǯ������������͜������۪Ӕ��");
+            tele.tag_u16(b"SPCT", 75);
+            tele.tag_str(b"STIM", "Default");
+            tele.tag_str(b"SVNM", "telemetry-3-common");
         });
-        w.group(b"TICK", |w| {
-            w.tag_str(b"ADRS", "10.23.15.2");
-            w.tag_u16(b"PORT", 8999);
-            w.tag_str(
+        w.group(b"TICK", |tick| {
+            tick.tag_str(b"ADRS", "10.23.15.2");
+            tick.tag_u16(b"PORT", 8999);
+            tick.tag_str(
                 b"SKEY",
                 "1011786733,10.23.15.2:8999,mirrorsedgecatalyst-2016-pc,10,50,50,50,50,0,12",
             );
         });
-        w.group(b"UROP", |w| {
-            w.tag_zero(b"TMOP");
-            w.tag_u32(b"UID", self.user.persona_id)
+        w.group(b"UROP", |urop| {
+            urop.tag_zero(b"TMOP");
+            urop.tag_u32(b"UID", self.user.persona_id)
         });
     }
 }

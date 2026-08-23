@@ -9,9 +9,8 @@ pub async fn update_network_info(session: &SessionLink, packet: &Packet) -> Pack
         }
     };
 
-    let notification = Packet::notification(30722, 1, ValidateSessionKey { user });
-    session.tx.notify(notification);
+    let reply = Packet::reply_empty(packet);
+    session.tx.notify(reply);
 
-    // FIXME: weird handling
-    Packet::reply_empty(packet)
+    Packet::notification(30722, 1, ValidateSessionKey { user })
 }

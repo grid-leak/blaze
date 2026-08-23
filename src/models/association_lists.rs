@@ -50,20 +50,20 @@ impl AssociationList {
 
 impl TdfSerialize for AssociationList {
     fn serialize<S: tdf::TdfSerializer>(&self, w: &mut S) {
-        w.group(b"INFO", |w| {
-            w.tag_alt(
+        w.group(b"INFO", |info_group| {
+            info_group.tag_alt(
                 b"BOID",
                 ObjectId::new(ObjectType::new(25, self.ty as u16), 1011786733),
             );
-            w.tag_u8(b"FLGS", self.flgs);
-            w.group(b"LID", |w| {
-                w.tag_str(b"LNM", self.name);
-                w.tag_u8(b"TYPE", self.ty);
+            info_group.tag_u8(b"FLGS", self.flgs);
+            info_group.group(b"LID", |lid_group| {
+                lid_group.tag_str(b"LNM", self.name);
+                lid_group.tag_u8(b"TYPE", self.ty);
             });
-            w.tag_u32(b"LMS", self.lms);
-            w.tag_str(b"PNAM", self.pnam);
-            w.tag_u8(b"PRID", self.prid);
-            w.tag_u32(b"PRMS", self.prms);
+            info_group.tag_u32(b"LMS", self.lms);
+            info_group.tag_str(b"PNAM", self.pnam);
+            info_group.tag_u8(b"PRID", self.prid);
+            info_group.tag_u32(b"PRMS", self.prms);
         });
         w.tag_zero(b"OFRC");
         w.tag_zero(b"TOCT");
